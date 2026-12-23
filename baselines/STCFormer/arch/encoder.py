@@ -126,5 +126,5 @@ class STCFormerEncoder(nn.Module):
             features=self.output_norm(features),
             soft_assignments=soft_assignments,
             hard_assignments=hard_assignments,
-            info_loss=torch.stack(losses).mean(),
+            info_loss=torch.stack(losses).sum(),
         )

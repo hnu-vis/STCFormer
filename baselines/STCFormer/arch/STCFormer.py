@@ -61,11 +61,11 @@ class STCFormer(nn.Module):
         num_n: int,
         in_len: int,
         out_len: int,
-        time_patch_len: int = 8,
+        time_patch_len: int = 4,
         spatial_patch_len: int = 2,
-        centroids_num=(10, 10, 10),
-        d_model: int = 192,
-        d_ff: int = 384,
+        centroids_num=None,
+        d_model: int = 256,
+        d_ff: int = 512,
         n_heads: int = 4,
         layers: int = 3,
         dropout: float = 0.1,
@@ -156,6 +156,10 @@ class STCFormer(nn.Module):
             time_feature_dim=self.time_feature_dim,
             dropout=dropout,
         )
+        if centroids_num is None:
+            # Appendix F.3 sets the cluster ratio to 5% of the spatial patches.
+            num_patches = self.padded_num_nodes // self.spatial_patch_len
+            centroids_num = [max(1, round(0.05 * num_patches))] * layers
         self.encoder = STCFormerEncoder(
             d_model=d_model,
             d_ff=d_ff,
